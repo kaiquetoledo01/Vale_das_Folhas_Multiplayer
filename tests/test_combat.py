@@ -17,3 +17,35 @@ for k in sorted(s.BOSSES):
 # Explicit dodge and hit boundaries, separate invulnerability
 p=player(0,0);m=s.newmon(dict(type='fenrir',level=15,x=0,z=0));m['strikes']=2;p['z']=4;s.prepare(m,p,True);assert m['warnShape']=='line' and s.warning(m,p);p['x']=4;assert not s.warning(m,p);p['x']=0;p['invul']=now+1;assert not s.hurt_player(p,m,now);p['invul']=0;assert s.hurt_player(p,m,now)
 print('server checks passed')
+
+from combate import area_hit, phase
+
+def mechanic(kind):
+    boss=next(k for k,moves in s.COMBAT['roteiros'].items() if moves[0]==kind)
+    monster=s.newmon(dict(type=boss,level=8,x=0,z=0))
+    monster['strikes']=2
+    s.prepare(monster,player(0,4),True)
+    return monster
+
+ring=mechanic('ring')['attackAreas'][0]
+assert not area_hit(ring,player(0,1)) and area_hit(ring,player(0,4)) and not area_hit(ring,player(0,9))
+cross=mechanic('cross')
+assert len(cross['attackAreas'])==4 and s.warning(cross,player(3,0)) and not s.warning(cross,player(3,3))
+marked=mechanic('marks')
+assert len(marked['attackAreas'])==3 and s.warning(marked,player(0,4)) and not s.warning(marked,player(0,7))
+echo=mechanic('echo')
+assert echo['aftershock']['shape']=='ring' and echo['aftershock']['warning']>0
+pool=mechanic('pool')
+danger={**pool['aftershock'],'sourceId':pool['id'],'next':0}
+area={'m':[pool],'hazards':[danger]}
+victim=player(0,4)
+s.tick_hazards(area,[victim],.05,now)
+assert not victim['events']
+for i in range(20):s.tick_hazards(area,[victim],.05,now+(i+1)*.05)
+assert any(e['kind']=='hurt' for e in victim['events'])
+pool['hp']=pool['maxHp']*.27
+assert phase(pool,s.COMBAT)==2
+pool['dead']=True
+s.tick_hazards(area,[victim],.05,now+2)
+assert not area['hazards']
+print('Áreas em cruz, anéis, marcas, pulso atrasado, poças e fúria final verificados.')

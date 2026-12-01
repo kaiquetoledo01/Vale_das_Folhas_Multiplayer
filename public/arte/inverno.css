@@ -1,0 +1,329 @@
+#startModal {
+  background: linear-gradient(90deg, #07111bd4 0%, #0b1522a6 45%, #0d172358 100%),
+    var(--capa-inverno, none) center / cover no-repeat, #111c29;
+  justify-content: flex-start;
+  padding: clamp(12px, 5vw, 80px);
+}
+
+#startModal .onlineIntro {
+  width: min(760px, 94vw) !important;
+  padding: clamp(16px, 3vw, 32px);
+  text-align: left;
+  background: linear-gradient(140deg, #1b2937f2, #0c141de8 76%) !important;
+  border-color: #b2a08591;
+  box-shadow: 0 25px 85px #03080dbf, inset 0 0 0 4px #0b141c;
+}
+
+#startModal h1 {
+  margin: 0;
+  color: #f0e4d0;
+  font-size: clamp(35px, 5.2vw, 62px);
+  line-height: 1.08;
+}
+
+#startModal .onlineIntro > p {
+  margin: 10px 0 17px;
+  color: #cbced1;
+}
+
+#startModal .classChoice {
+  position: relative;
+  justify-content: flex-start;
+  min-height: 224px;
+  border-color: #9fb6c448;
+  background: radial-gradient(ellipse at 50% 38%, #47627673, #14212e 75%);
+}
+
+#startModal .classChoice.picked {
+  border-color: var(--accent);
+  background: radial-gradient(ellipse at 50% 38%, #826d4a85, #242628 78%);
+}
+
+#startModal .classChoice:focus-visible, #startModal button:focus-visible {
+  outline: 2px solid #dcd0b1;
+  outline-offset: 2px;
+}
+
+#startModal .classPortrait {
+  height: clamp(92px, 18vh, 152px);
+  flex: 0 0 auto;
+}
+
+#startModal .onlineFields label, #startModal #onlineStatus {color: #bbc6ce}
+#startModal .onlineFields input {background: #0d1823; border-color: #687c89}
+#startModal .onlineFields input:focus {border-color: #e7ce9b}
+#startModal .onlineButtons button {min-height: 39px}
+#estadoArte {margin: 8px 0; color: #c5d3df}
+#estadoArte[data-erro] {color: #ffc59f}
+
+#hud .panel, #hud .bottom, .modalShade .modal {
+  background: linear-gradient(150deg, #233140f3, #101923f6) !important;
+  border-color: #a694767a;
+  box-shadow: 0 8px 24px #060c13a6, inset 0 0 0 2px #0c1520c0;
+}
+
+#hud .skill {background: radial-gradient(ellipse at 50% 35%, #405b71, #13202c 76%)}
+#hud .skill.ultimate {background: radial-gradient(ellipse at 50% 35%, #644b3b, #21191a 76%)}
+#hud .topRight #minimap {filter: saturate(.76)}
+.modalShade .slot, .modalShade .section, .modalShade .v3card {
+  background: linear-gradient(145deg, #273544, #151e29) !important;
+}
+.modalShade .slot.selected, .modalShade .slot:hover {background: #3a4854 !important}
+.winter-item {filter: drop-shadow(0 2px 2px #05080bba); vertical-align: middle; overflow: hidden}
+.v4item .winter-item, .slot .winter-item, .detailIcon .winter-item {max-width: 100%}
+
+button, .slot, .skill {
+  transition: transform 130ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+button:enabled:active, .slot:not(.empty):active, .skill:active {transform: translateY(2px) scale(.98)}
+.slot:not(.empty):hover .winter-item {transform: scale(1.07)}
+.winter-item {transition: transform 160ms ease}
+
+@keyframes abrir-painel {
+  from {opacity: .25; translate: 0 9px}
+  to {opacity: 1; translate: 0 0}
+}
+@keyframes destacar-item {
+  from {filter: brightness(1.42)}
+  to {filter: brightness(1)}
+}
+@media (prefers-reduced-motion: no-preference) {
+  .modalShade.open .modal {animation: abrir-painel 200ms ease-out both}
+  .slot.selected .winter-item {animation: destacar-item 330ms ease-out both}
+}
+@media (prefers-reduced-motion: reduce) {
+  button, .slot, .skill, .winter-item {transition: none}
+}
+
+@media (max-width: 760px), (max-height: 700px) {
+  #startModal {justify-content: center; padding: 10px}
+  #startModal .classChoice {min-height: 174px}
+  #startModal .classPortrait {height: clamp(84px, 15vh, 120px)}
+}
+
+@media (max-width: 450px) {
+  #startClasses {gap: 6px; margin: 8px 0 12px}
+  #startModal .classChoice {min-height: 0; padding: 6px}
+  #startModal .classPortrait {height: 85px}
+  #startModal .classChoice small {min-height: 0}
+  #startModal .onlineButtons {flex-wrap: wrap}
+}
+
+#pauseMenu .modal {
+  width: min(440px, calc(100vw - 24px));
+  max-height: min(90vh, 780px);
+  max-height: min(90dvh, 780px);
+  overflow-y: auto;
+  padding: clamp(15px, 3vw, 26px);
+  color: #e5e6e5;
+}
+#pauseMenu.settings-open .modal {width: min(680px, calc(100vw - 24px))}
+#pauseMenu [hidden] {display: none !important}
+#pauseMenu :focus-visible {outline: 2px solid #ecc58b; outline-offset: 3px}
+.pause-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.pause-header h2 {
+  margin: 0;
+  font-size: clamp(23px, 4.8vw, 32px);
+  line-height: 1.15;
+}
+.pause-close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  min-height: 36px;
+  padding: 0;
+  color: #e9d7b9;
+  background: #182633;
+  font-size: 22px;
+}
+#pauseNote, .pause-saved {
+  margin: 0 0 14px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #b5c2cd;
+}
+.pause-actions {display: grid; gap: 8px}
+.pause-actions button {
+  min-height: 40px;
+  padding-inline: 13px;
+  text-align: left;
+  background: #263646;
+  border-color: #566a7b;
+}
+.pause-actions button:hover {background: #33475a}
+.pause-actions .pause-primary {
+  background: linear-gradient(110deg, #d9b784, #b38d58);
+  color: #211b14;
+  border-color: #e1c698;
+  font-weight: 700;
+}
+.pause-actions .pause-primary:hover {background: #e0bd87}
+.pause-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 12px;
+  padding: 4px;
+  background: #101c28;
+  border: 1px solid #425465;
+  border-radius: 5px;
+}
+.pause-tabs button {
+  min-height: 37px;
+  color: #c7d0d9;
+  background: transparent;
+  box-shadow: none;
+  border-color: transparent;
+}
+.pause-tabs button:hover {background: #263947}
+.pause-tabs button[aria-selected="true"] {
+  color: #ffe1ae;
+  background: #384653;
+  border-color: #a38b67;
+}
+.pause-options {
+  display: grid;
+  background: #15222e;
+  border: 1px solid #485b6b;
+  border-radius: 5px;
+}
+.pause-option, .pause-volume {
+  display: grid;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 9px 13px;
+}
+.pause-option {grid-template-columns: minmax(0, 1fr) auto}
+.pause-volume {grid-template-columns: minmax(145px, .95fr) minmax(90px, 1fr) 41px}
+.pause-option + .pause-option, .pause-mixer, .pause-volume + .pause-volume {border-top: 1px solid #374b5a}
+.pause-option b, .pause-volume b {display: block; font-size: 13px; color: #f0e3d1}
+.pause-option small, .pause-volume small {
+  display: block;
+  margin-top: 3px;
+  color: #b6c3cc;
+  font-size: 11px;
+  line-height: 1.35;
+}
+.pause-option input[type="checkbox"] {width: 19px; height: 19px; margin: 0; color-scheme: dark; accent-color: #dbb778; cursor: pointer}
+.pause-option select {
+  max-width: 100%;
+  min-height: 34px;
+  padding: 4px 7px;
+  border: 1px solid #6d7f8d;
+  border-radius: 4px;
+  background: #213445;
+  color: #ede6dc;
+  font: inherit;
+  font-size: 12px;
+}
+.pause-volume input[type="range"] {
+  width: 100%;
+  height: 27px;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  accent-color: #dcb67a;
+  cursor: pointer;
+}
+.pause-volume input::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9px;
+  background: linear-gradient(to right, #dcb67a var(--volume, 100%), #415467 var(--volume, 100%));
+}
+.pause-volume input::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -5px;
+  border-radius: 50%;
+  border: 1px solid #523b21;
+  background: #f1d39e;
+}
+.pause-volume input::-moz-range-track {height: 6px; border-radius: 9px; background: #415467}
+.pause-volume input::-moz-range-progress {height: 6px; border-radius: 9px; background: #dcb67a}
+.pause-volume input::-moz-range-thumb {width: 14px; height: 14px; border: 1px solid #523b21; border-radius: 50%; background: #f1d39e}
+.pause-volume output {text-align: right; font-size: 12px; font-variant-numeric: tabular-nums; color: #f1d39e}
+.pause-footer {display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 12px}
+.pause-footer button {min-height: 34px; background: #263646; border-color: #627585}
+.pause-footer button:hover {background: #384d60}
+.pause-saved {margin: 9px 0 0}
+.hide-interaction-hints #prompt {display: none !important}
+#contractTracker {
+  margin-top: 7px;
+  padding: 6px 0 2px;
+  border-top: 1px solid #72849467;
+  color: #edddb9;
+  font-size: 11px;
+  line-height: 1.35;
+}
+#contractTracker small {display: block; margin-top: 3px; color: #b1d1cd}
+
+#hudRightRail {
+  position: absolute;
+  top: clamp(8px, 2vh, 18px);
+  right: clamp(8px, 1.5vw, 18px);
+  width: min(206px, 40vw);
+  max-height: calc(100vh - 164px);
+  max-height: calc(100dvh - 164px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  pointer-events: none;
+}
+#hudRightRail .topRight, #hudRightRail .topButtons, #hudRightRail #v4Nav {
+  position: static !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  flex: 0 0 auto;
+  max-width: 100%;
+  margin: 0;
+  pointer-events: auto;
+}
+#hudRightRail .topButtons, #hudRightRail #v4Nav {width: 100% !important}
+#hudRightRail #fieldSell {margin: 0}
+#hudRightRail:has(.topRight.expanded) {width: min(515px, 89vw)}
+#hudRightRail .topRight.expanded ~ .topButtons,
+#hudRightRail .topRight.expanded ~ #v4Nav {display: none !important}
+
+#inventory .modal {width: min(1320px, calc(100vw - 28px)); max-height: 92vh}
+#inventory .inventoryBody {
+  grid-template-columns: minmax(158px, 214px) minmax(0, 1fr) minmax(177px, 240px);
+  align-items: start;
+}
+#inventory #baggrid {
+  grid-template-columns: repeat(auto-fill, minmax(69px, 1fr));
+  max-height: min(52vh, 520px);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  padding: 2px 4px 2px 1px;
+}
+@media (max-width: 820px) {
+  #hudRightRail {width: min(168px, 42vw)}
+  #inventory .inventoryBody {grid-template-columns: minmax(110px, .68fr) minmax(0, 1.32fr)}
+  #inventory .inventoryBody .section:last-child {grid-column: 1/-1}
+  #inventory #baggrid {grid-template-columns: repeat(auto-fill, minmax(56px, 1fr))}
+}
+@media (max-width: 480px) {
+  #hudRightRail {max-height: calc(100dvh - 142px)}
+  #inventory .inventoryBody {grid-template-columns: minmax(0, 1fr)}
+}
+
+@media (max-width: 500px) {
+  .pause-header {margin-bottom: 10px}
+  .pause-option, .pause-volume {gap: 6px 10px; padding: 8px 10px}
+  .pause-volume {grid-template-columns: minmax(0, 1fr) 41px}
+  .pause-volume label {grid-column: 1/-1}
+  .pause-option:has(select) {grid-template-columns: minmax(0, 1fr)}
+  .pause-option select {width: 100%}
+}

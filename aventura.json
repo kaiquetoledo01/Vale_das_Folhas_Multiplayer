@@ -1,0 +1,139 @@
+{
+  "contornos": {
+    "village": [5.7, 0.43, 1, 0],
+    "forest": [8.8, 0.89, 2.4, 0],
+    "swamp": [9.6, 1.32, 3.7, 0.4],
+    "ice": [7.9, 0.99, 5.1, 0.2],
+    "desert": [10.3, 1.15, 1.8, 0.5],
+    "volcano": [8.5, 1.41, 4.8, 0.35],
+    "sky": [10.9, 1.32, 2.7, 0.45],
+    "dg": [7.2, 0.54, 1, 0],
+    "crystal": [6.9, 1.03, 2.6, 0],
+    "ember": [7.3, 0.9, 4.4, 0],
+    "bog": [7.0, 0.86, 1.9, 0],
+    "frost": [6.4, 0.97, 3.9, 0],
+    "stone": [6.1, 0.37, 0.5, 0],
+    "sand": [6.9, 0.58, 1.65, 0],
+    "fireDG": [7.2, 0.95, 3.3, 0],
+    "astralDG": [9.2, 0.48, 4.9, 0],
+    "rootDepths": [8.7, 1.1, 1.6, 1.45],
+    "sporeVault": [10.2, 1.32, 3.1, -1.4],
+    "frostPass": [6.6, 1.09, 5.5, 1.4],
+    "duneArchive": [7.9, 0.6, 1.07, -1.1],
+    "cinderReliquary": [10, 1.47, 4, 1.5],
+    "starDescent": [11.2, 0.75, 3, -1.24]
+  },
+  "expedicoes": {
+    "rootDepths": {
+      "nome": "Galerias do Cerne", "origem": "dg", "regiao": "forest", "nivel": 6, "tema": "roothall",
+      "limites": [15, 22], "entrada": [-2, 17], "guardiao": ["rootWarden", "Guardião do Cerne", "boss", "line"],
+      "cor": "#c6d888", "reliquia": "Semente Fóssil",
+      "salas": ["Galeria das Raízes", "Câmara do Cerne"],
+      "inimigos": [["badger","mush","green","badger"],["mush","badger","purple","mush","badger"]],
+      "pilares": [[-6,8,1.1],[6,8,1.1],[-4,-1,1.0],[5,-2,1.1],[-8,-10,0.75],[7,-12,0.8]]
+    },
+    "sporeVault": {
+      "nome": "Jardim sob os Esporos", "origem": "ember", "regiao": "swamp", "nivel": 11, "tema": "sporehall",
+      "limites": [19, 19], "entrada": [4, 14], "guardiao": ["sporeMatron", "Matriarca das Esporas", "emberKing", "target"],
+      "cor": "#f2bd93", "reliquia": "Cálice Esporal",
+      "salas": ["Viveiro Afundado", "Jardim das Esporas"],
+      "inimigos": [["mush","toxic","frog","plant"],["plant","mush","frog","toxic","plant"]],
+      "pilares": [[-8,7,1.4],[-2,10,1.0],[9,5,1.2],[-5,-1,1.3],[6,-3,1.0],[-9,-7,1.1],[8,-8,0.8]]
+    },
+    "frostPass": {
+      "nome": "Catedral da Geada", "origem": "frost", "regiao": "ice", "nivel": 16, "tema": "frosthall",
+      "limites": [13, 23], "entrada": [0, 18], "guardiao": ["rimefang", "Presa de Safira", "fenrir", "cone"],
+      "cor": "#a1e9fd", "reliquia": "Presa de Safira",
+      "salas": ["Corredor das Agulhas", "Nave da Geada"],
+      "inimigos": [["wolf","iceGolem","wolf","yeti"],["yeti","wolf","iceGolem","wolf","iceGolem"]],
+      "pilares": [[-4.9,12,0.78],[4.5,10,0.9],[-5,1,1.25],[5.3,-2,1.5],[-5.5,-9,1.25],[6,-9,1.22]]
+    },
+    "duneArchive": {
+      "nome": "Arquivo sob as Dunas", "origem": "sand", "regiao": "desert", "nivel": 21, "tema": "sandhall",
+      "limites": [21, 20], "entrada": [-4, 15], "guardiao": ["sandArchivist", "Arquivista de Bronze", "titan", "target"],
+      "cor": "#efcc87", "reliquia": "Selo de Bronze",
+      "salas": ["Corredor dos Selos", "Acervo Sepultado"],
+      "inimigos": [["scorpion","mummy","sandGolem","mummy"],["sandGolem","scorpion","mummy","sandGolem","scorpion"]],
+      "pilares": [[-10,8,1.2],[3,10,0.8],[10,5,1.3],[-8,-2,1.4],[5,-2,1.2],[-8,-10,1.15],[9,-11,1.15]]
+    },
+    "cinderReliquary": {
+      "nome": "Relicário de Cinzas", "origem": "fireDG", "regiao": "volcano", "nivel": 26, "tema": "firehall",
+      "limites": [18, 21], "entrada": [3, 16], "guardiao": ["ashHeir", "Herdeira da Caldeira", "ignarius", "line"],
+      "cor": "#ff9c6d", "reliquia": "Brasa Imortal",
+      "salas": ["Ponte da Fornalha", "Círculo de Cinzas"],
+      "inimigos": [["magma","dragon","fire","magma"],["fire","dragon","fire","dragon","magma"]],
+      "pilares": [[-8,9,1.55],[9,8,1.2],[-5,0,1.35],[5,-1,1.4],[-9,-7,1.2],[8,-10,1.6]]
+    },
+    "starDescent": {
+      "nome": "Abismo das Constelações", "origem": "astralDG", "regiao": "sky", "nivel": 31, "tema": "skyhall",
+      "limites": [21, 23], "entrada": [0, 18], "guardiao": ["starEclipsed", "Sentinela do Eclipse", "celestial", "line"],
+      "cor": "#c4b4ff", "reliquia": "Fragmento de Eclipse",
+      "salas": ["Anel das Órbitas", "Câmara do Eclipse"],
+      "inimigos": [["owl","sentinel","astral","owl"],["sentinel","astral","owl","sentinel","astral"]],
+      "pilares": [[-8,10,1.2],[8,10,1.2],[-5,0,0.9],[5,0,0.9],[-9,-7,1.0],[9,-7,1.0],[-7,-14,1.25],[7,-14,1.25]]
+    }
+  },
+  "combate": {
+    "criaturas": {"hp": 1.34, "dmg": 1.27, "speed": 1.08, "cd": 0.93},
+    "chefes": {"hp": 1.72, "dmg": 1.37, "speed": 1.06, "cd": 0.92},
+    "mana": 4.45,
+    "curaPassiva": 0.26,
+    "pocao": 0.38,
+    "fases": [0.65, 0.30],
+    "roteiros": {
+      "boss": ["cross","ring","echo"],
+      "crystalKing": ["marks","lanes","echo"],
+      "emberKing": ["pool","ring","marks"],
+      "frogKing": ["pool","marks","ring"],
+      "fenrir": ["lanes","cross","echo"],
+      "titan": ["ring","cross","echo"],
+      "scorpKing": ["marks","lanes","pool"],
+      "ignarius": ["pool","cross","lanes"],
+      "celestial": ["marks","echo","cross"],
+      "rootWarden": ["ring","lanes","cross"],
+      "sporeMatron": ["pool","marks","echo"],
+      "rimefang": ["cross","lanes","ring"],
+      "sandArchivist": ["marks","echo","lanes"],
+      "ashHeir": ["lanes","pool","echo"],
+      "starEclipsed": ["echo","cross","marks"]
+    }
+  },
+  "jornadas": {
+    "forest": {
+      "marcos": [["Sino dos Lenhadores",-13,-4],["Pedra da Primeira Trilha",15,6]],
+      "inspecao": "O caminho antigo", "entrega": ["Ervas para a botica","herb",3],
+      "caca": ["Patrulha dos cogumelos","mush",5],
+      "prova": ["Vigília na nevasca",-8,4,85,3]
+    },
+    "swamp": {
+      "marcos": [["Ponte das Lanternas",-10,-10],["Pedestal do Brejo",12,5]],
+      "inspecao": "Passagens do brejo", "entrega": ["Remédio do brejo","herb",4],
+      "caca": ["Sapos da travessia","frog",6],
+      "prova": ["A luz entre as águas",-7,3,90,4]
+    },
+    "ice": {
+      "marcos": [["Lápide das Avalanches",-11,5],["Bússola Congelada",11,-9]],
+      "inspecao": "Sinais da avalanche", "entrega": ["Metal sob a geada","ore",4],
+      "caca": ["Uivos na serra","wolf",6],
+      "prova": ["Vento cortante",-6,4,96,4]
+    },
+    "desert": {
+      "marcos": [["Arco do Sol Partido",-12,-8],["Marco do Oásis",11,7]],
+      "inspecao": "Rota dos caravaneiros", "entrega": ["Liga dos antigos","ore",5],
+      "caca": ["Ninhos das dunas","scorpion",7],
+      "prova": ["Areia em movimento",-7,5,96,5]
+    },
+    "volcano": {
+      "marcos": [["Bigorna de Obsidiana",-11,6],["Altar da Brasa",13,-8]],
+      "inspecao": "As forjas soterradas", "entrega": ["Obsidiana para Aurora","ore",5],
+      "caca": ["Elementais da caldeira","fire",7],
+      "prova": ["A última brasa",-6,4,108,5]
+    },
+    "sky": {
+      "marcos": [["Mapa do Firmamento",-10,-9],["Pedra da Aurora",12,6]],
+      "inspecao": "Cartografia do firmamento", "entrega": ["Raízes do firmamento","herb",6],
+      "caca": ["Sentinelas errantes","sentinel",8],
+      "prova": ["A ronda do eclipse",-7,3,110,6]
+    }
+  }
+}

@@ -1,4 +1,21 @@
-# Vale das Folhas Online 7.1 — O Salão dos Guardiões
+# Vale das Folhas — Inverno na Aurora
+
+A arte medieval de inverno em `assets/` orienta a apresentação da Vila da Aurora, do Bosque Esmeralda e das Montanhas Congeladas. Os mapas restantes conservam suas identidades de bioma e usam o novo conjunto de criaturas, companheiros e personagens.
+
+A direção visual combina pintura realista, perspectiva em três quartos, madeira e metal desgastados, iluminação azulada e luz âmbar em lanternas e fogueiras. Novas artes de jogo devem manter a silhueta legível na escala da câmera e usar fundo transparente. Para sprites direcionais, alinhe os pés ou a base do objeto entre as vistas.
+
+- `assets/` guarda as referências e as folhas de sprites em resolução original. `public/arte/` contém as imagens WebP e os arquivos editáveis. Após alterá-los, execute `py tools/embutir_arte.py` para atualizar a arte incorporada em `public/index.html`.
+- A opção **Ver equipamento 3D** nas ações do jogo exibe o equipamento e as aparências aplicadas ao personagem em um modelo articulado. A opção **Ver personagens ilustrados** volta aos sprites direcionais.
+- Os sprites ilustrados têm passadas, preparação de golpes e reações a impactos. Portais, baús, recursos e saques respondem às interações. A trilha acompanha o menu, a vila, a exploração, as masmorras e o combate.
+- Em **ESC → Configurações**, ajuste os volumes geral, música, ambiente, efeitos e interface. As abas **Jogo** e **Visual** têm opções de saque, controles, câmera e aparência. O botão **Som** silencia todas as saídas e preserva os níveis escolhidos.
+- Os 22 mapas cresceram 70% em largura e comprimento, com os contornos naturais também no minimapa. Todos os destinos e continuações estão acessíveis desde o nível 1. Consulte os níveis recomendados em **Viagem (V)**.
+- Os 15 chefes ganham novas fases aos 65% e 30% de vida. Observe os avisos no chão para escapar de anéis, investidas, marcas, áreas persistentes e ondas duplas. As criaturas têm mais vida e dano.
+- A mochila tem 72 espaços e uma janela mais larga. O minimapa e os atalhos ocupam uma coluna à direita da tela.
+- O **Diário (J)** reúne a campanha, 24 contratos regionais, os portais e a coleção de relíquias. Use **F** nos losangos do minimapa para investigar marcos ou iniciar provas cronometradas. Entregas de materiais são resgatadas com o Ferreiro ou a Alquimista.
+- Seis masmorras têm passagens para andares inferiores. Cada continuação tem dois encontros, um guardião e uma relíquia na primeira vitória. A coleção libera três equipamentos no Diário.
+- Abra `public/index.html` para jogar solo offline. A arte da partida está incorporada nesse arquivo. Para jogar online, inicie `server.py` e abra `http://localhost:8080`.
+
+## Histórico da versão 7.1 — O Salão dos Guardiões
 
 Reformulação gráfica e artística sobre a versão 6.0. Servidor, dados de mundo, atributos, drops, combate e regras de progressão preservados. A câmera foi rotacionada; a movimentação WASD continua relativa à tela, e a mira utiliza a transformação inversa.
 
